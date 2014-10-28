@@ -2,7 +2,25 @@ Welcome to the wiki for the Digital Gazetteer and Chronology of Places developed
 
 See Schuyler Erle's talk in June 2013 at State of the Map US for a technical overview of the project http://vimeopro.com/openstreetmapus/state-of-the-map-us-2013/video/68099833
 
-h1. General Documentation
+h2. General Documentation
 
 [[ApiDocs]] API Documentation for the Gazetteer
 [[Relations]] for documentation on the spatial, temporal and toponymic relations between named entities. 
+
+h2. Gazetteer Server 
+
+[[ServerDocs]] for system documentation. 
+
+h2. Import/Export
+
+[[ImportScripts]] for documentation on from scratch imports. 
+[[AdminImport]] Adminstrative Boundary Import conflation and assignation scripts
+[[Conflation]] theory and practice
+[[BatchImport]] Batch Import documentation
+[[DatabaseImportExport]] Documentation on exporting and re-importing a whole gazetteer database using knapsack plugin and PostGreSQL dump tools.
+[[WritingParsers]] Writing a custom parser for more advanced, fine grained import.
+[[SourceAndOrigin]] Adding and editing source and origin for the User Interface
+
+h2. Use Cases
+
+[[SearchTerms]] for useful or interesting search terms
