@@ -204,8 +204,8 @@ JSON object with items property of an array of matching layers
 {"items": [] }
 
 * Example
-<pre>
 
+<pre><code>
 {
   "items": [
     {
@@ -282,5 +282,4 @@ JSON object with items property of an array of matching layers
       },
       "description": ""
     },
-   
-</pre>
+   </code></pre>
