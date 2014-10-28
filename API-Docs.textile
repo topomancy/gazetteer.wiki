@@ -1,0 +1,286 @@
+h1. API Docs
+
+h2. Authentication
+
+HTTP BASIC
+
+all non GET requests have to be authenticated
+
+h2. End Points
+
+h3. Search
+	
+* Search 
+** GET /place/search.json
+
+** GET Params
+q: search string (see examples in wiki [[SearchTerms]])
+bbox: bounding box string if "false", will search for places without geometry, if empty string / not specified, will search for places with and without geos, not constrained by bbox
+per_page: results per page int, default=100
+page: page no (starting with 1) int, default=1
+start_date: YYYY or YYYY-MM-DD
+end_date:
+sort: optional - ['relevance', 'feature_code', 'start', 'end', 'name', 'uris', 'distance']  defaults to relevance if not given. Distance is distance from centre of bbox (and so only works if bbox is also present)
+order: asc, desc
+simplify: optional. if true will simplify large polygons (over 200 coordinates).  If bbox is given, simplifcation tolerance is sub pixel relative to the bbox, otherwise a level of 0.01 is used. default=false
+format: optional. "csv"  for csv download of search results. See BatchImport for more details of this format. default=geojson
+
+** Returns
+ GeoJSON feed of search results
+Extra properties of feed:
+total: total number of results
+page: page number
+pages: total pages
+example:
+<pre>
+{"features": [{"geometry": {"type": "Polygon", "coordinates": [[[-73.85529167874355, 40.86177933823652], 
+[-73.85535626390501, 40.861780177444416], [-73.85535516258005, 40.86182902078363], [-73.85529057737267, 
+40.86182818088898], [-73.85529167874355, 40.86177933823652]]]}, "type": "Feature", "properties": 
+{"importance": null, "feature_code": "BLDG", "id": "5fea12e0f332b42c", "population": null, "is_composite":
+ null, "name": "2425 GARAGE YATES AVENUE", "area": null, "admin": [], "is_primary": true, "alternate": [], 
+"feature_code_name": "building(s)", "timeframe": {}, "uris": 
+["http://www.nyc.gov/html/dcp/html/bytes/applbyte.shtml.230012"]}}....],
+ "max_score": 1.0, "page": 1, "per_page": 100, "total": 1983684, "type": "FeatureCollection", "pages": 19837}
+</pre>
+
+h3. Feature Codes
+
+* Get / Search Feature Codes
+** GET /feature_codes.json
+Used by autocomplete code
+q: optional query to search codes
+page_limit:
+page:
+
+** example URL 
+http://dev.nypl.gazetteer.in/1.0/place/feature_codes.json?q=&page_limit=10&page=1
+
+** returns
+JSON
+<pre>{"has_next": false, "items": [{"description": "a place of historical importance", "typ": "HSTS", "id": "HSTS", "name": "historical site", "cls": "S"}]} </pre>
+
+
+
+h3. Place
+
+* Get Place
+** GET /place/{id}.json
+returns geojson
+example:
+<pre>
+{"geometry": {"type": "Polygon", "coordinates": [[[-73.85529167874355, 40.86177933823652],
+ [-73.85535626390501, 40.861780177444416], [-73.85535516258005, 40.86182902078363], [-73.85529057737267, 
+40.86182818088898], [-73.85529167874355, 40.86177933823652]]]}, "type": "Feature", "properties": 
+{"importance": null, "feature_code": "BLDG", "id": "5fea12e0f332b42c", "population": null, "is_composite":
+ null, "name": "2425 GARAGE YATES AVENUE", "area": null, "admin": [], "is_primary": true, "alternate": [], 
+"feature_code_name": "building(s)", "timeframe": {}, "uris": 
+["http://www.nyc.gov/html/dcp/html/bytes/applbyte.shtml.230012"]}}
+</pre>
+
+* Update Place
+** PUT /place/{id}.json
+JSON in body
+example json - notice the extra "comment" metadata value  - this gets saved with the revision
+<pre>
+{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-73.85529167874355,40.86177933823652],
+[-73.85535626390501,40.861780177444416],[-73.85535516258005,40.86182902078363],
+[-73.85529057737267,40.86182818088898],[-73.85529167874355,40.86177933823652]]]},"properties":
+{"importance":null,"feature_code":"BLDG","id":"5fea12e0f332b42c","population":null,
+"is_composite":null,"name":"2425 GARAGE YATES AVENUE.","area":null,"admin":[],"is_primary":true,
+"alternate":[],"feature_code_name":"building(s)","timeframe":{},"uris":
+["http://www.nyc.gov/html/dcp/html/bytes/applbyte.shtml.230012"]},
+"comment":"sample commit message"}
+</pre>
+	
+* Create Place
+** POST /place.json
+JSON in body
+Note that the first URI value has to be unique as this is what the gazetteer uses to generate it's internal id
+
+* Delete place	
+** DELETE /place/{id}.json
+Not implemented yet
+
+h3. Place relations
+
+* Get relations
+** GET /place/{id}/relations.json
+returns geojson feature collection
+{"type": "FeatureCollection", "features": [{ ...
+
+
+* Add relations	
+** PUT /place/{id_1}/{relation}/{id_2}.json
+and JSON Body for  "comment"
+where id_1 and id_2 are the ids of places
+relation one of:
+<pre>
+            'conflates'     
+            'contains'     
+            'replaces'     
+            'supplants'     
+            'comprises'     
+            'conflated_by' 
+            'contained_by'  
+            'replaced_by'   
+            'supplanted_by' 
+            'comprised_by'  
+</pre>
+a put request to between place A conflates place B will behind the scenes automatically assign place B "conflated_by" place A.
+Both places therefore are connected.
+Only one relation is possible per couple of places.
+If you assign a new relation between places, it removes any existing relation between the 2 places.
+
+	
+* Delete Relation
+** DELETE /place/{id_1}/{relation}/{id_2}.json
+see above
+
+h3. Similar Places
+
+* Get Similar Places
+** GET /place/{id}/similar.json
+Returns GeoJSON feed of similar places.
+total: total number of similar places
+
+
+h3. Place history
+
+Returns array of revision objects for Place
+
+* Get Place edit history
+** GET /place/{id}/history.json
+
+** response
+<pre>
+{"version": 1, "place": "6c314db93b4f1727", "revisions": [{"user_created": "ETL", "created_at": 1367408533.974922, "digest": "13feeb73c5fa342311167259eaa8a0a1ee871081"}]}
+</pre>
+
+
+h3. Place revision
+
+* Get revision
+** GET /place/{id}/{revision}.json
+gets the place at the specified revision (digest)
+	
+* Rollback revision
+** PUT /place/{id}/{revision}.json
+Reverts / rollbacks the place to the specified revision
+JSON in body for "comment" value
+
+
+h3. Search within Place
+
+Searches within the specified place for other places whose centroids fall within the geometry of the place. Only really makes sense for places with Polygon and MultiPolygon geometries. returns a geojson featurecollection - results are unsorted.
+
+* Search within place
+** GET /place/{id}/within.json
+** GET Params
+per_page: results per page int, default=100
+page: page no (starting with 1) int, default=1
+
+** Returns
+ GeoJSON feed of search results
+Extra properties of feed:
+total: total number of results
+page: page number
+pages: total pages
+
+h3. Search for Historical Tile Layers
+
+Used for find raster Tile Layers that match a date range and/or intersect a given bounding box: returns list of matching layers. Ordered by date. Limited to the top 25 matches.
+
+* Search for layers
+** GET /layers.json
+** GET Params
+start_date: YYYY fomat - optional - defaults to 100AD
+end_date: YYYY format - optional - defaults to 3000AD
+bbox: bbox to search within (if not given, defaults to globe)
+
+** Returns
+
+JSON object with items property of an array of matching layers
+
+{"items": [] }
+
+* Example
+<pre>
+
+{
+  "items": [
+    {
+      "layer_type": "atlas",
+      "service_type": "tile",
+      "name": "Maps of the city of Brooklyn",
+      "source": "NYPL Warper",
+      "date": "1855",
+      "pattern": "http://maps.nypl.org/warper/layers/tile/860/{z}/{x}/{y}.png",
+      "id": 6,
+      "bbox": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.02272,
+              40.672334
+            ],
+            [
+              -74.02272,
+              40.718979
+            ],
+            [
+              -73.956757,
+              40.718979
+            ],
+            [
+              -73.956757,
+              40.672334
+            ],
+            [
+              -74.02272,
+              40.672334
+            ]
+          ]
+        ]
+      },
+      "description": ""
+    },
+    {
+      "layer_type": "atlas",
+      "service_type": "tile",
+      "name": "Insurance maps of the city of Brooklyn L.I.",
+      "source": "NYPL Warper",
+      "date": "1868",
+      "pattern": "http://maps.nypl.org/warper/layers/tile/1051/{z}/{x}/{y}.png",
+      "id": 10,
+      "bbox": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.983678,
+              40.705157
+            ],
+            [
+              -73.983678,
+              40.750387
+            ],
+            [
+              -73.909865,
+              40.750387
+            ],
+            [
+              -73.909865,
+              40.705157
+            ],
+            [
+              -73.983678,
+              40.705157
+            ]
+          ]
+        ]
+      },
+      "description": ""
+    },
+   
+</pre>
