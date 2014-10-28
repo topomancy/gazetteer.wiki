@@ -3,3 +3,5 @@ Welcome to the wiki for the Digital Gazetteer and Chronology of Places developed
 See Schuyler Erle's talk in June 2013 at State of the Map US for a technical overview of the project http://vimeopro.com/openstreetmapus/state-of-the-map-us-2013/video/68099833
 
 h1. General Documentation
+
+[[ApiDocs]] API Documentation for the Gazetteer
