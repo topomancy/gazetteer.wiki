@@ -1,0 +1,83 @@
+h1. SearchTerms
+
+h2. General 
+
+AND OR works for names. By default, AND is assumed.
+
+h2. Substring search
+
+use the wildcard asterisk
+
+"denv*" to get denver
+
+Only works for words beginning with the substring
+
+<pre>
+http://dev.gazetteer.in/?q=denv*&lat=39.620499321968104&lon=-104.78759765625&zoom=8&page=1
+</pre>
+
+h2. Search for everything in BBOX
+
+add * in search box
+
+<pre>
+http://dev.gazetteer.in/?q=uris%3A*census*&lat=40.73698221818716&lon=-73.91704559326172&zoom=12&page=1?
+</pre>
+
+h2. Search for everything with a particular source
+ 
+we can use the wildcard * character
+
+uris:*census*  in search box
+
+<pre>
+http://dev.gazetteer.in/?q=uris%3A*census*&lat=40.73698221818716&lon=-73.91704559326172&zoom=12&page=1
+</pre>
+
+h2. Search for particular feature type
+
+feature_code:BLDG in search box
+
+<pre>
+http://dev.gazetteer.in/?q=feature_code%3ABLDG%20bank&lat=40.73698221818716&lon=-73.91704559326172&zoom=12&page=1
+</pre>
+
+h2. Exclude a feature type
+
+placename NOT feature:code:BDG 
+<pre>
+http://dev.gazetteer.in/?q=bridge%20NOT%20feature_code%3ABDG&lat=33.47727218776036&lon=-104.56787109374999&zoom=6&page=1
+</pre>
+
+h2. Date range search
+
+start_date=YYYY end_date=YYYY 
+
+<pre>
+http://dev.gazetteer.in/?q=uris%3A*census*&lat=41.22721616850761&lon=-73.970947265625&zoom=9&page=1&start_date=1992&end_date=2000
+</pre>
+
+in 1909, NYC
+
+Search for churches, using name:
+
+<pre>
+http://dev.gazetteer.in/?q=church&lat=40.74035989044736&lon=-73.87630820274353&zoom=17&page=1&start_date=1909&end_date=1909
+</pre>
+
+using feature code
+
+feature_code:CH
+
+<pre>
+http://dev.gazetteer.in/?q=feature_code%3ACH&lat=40.73965673093549&lon=-73.87440919876099&zoom=16&page=1&start_date=1909&end_date=1909
+</pre>
+
+h2. multiple field search
+
+<pre>
+birmingham  OR central feature_code:("LIBR" OR "CH")
+</pre>
+
+searches for (Birmingham OR central) AND (feature_code:LIBR OR feature_code:CH)
+
