@@ -1,0 +1,53 @@
+h1. Import Scripts
+
+Gives information about the scripts needed to import into an ES installation. Assumes you have a number of gzipped json files with places. 
+
+h2. Gazetteer Places 
+
+*/etl/scripts/gazetteer_import.sh*
+
+<pre>
+sh gazetteer_import.sh dump_dir elasticsearch_host:port index_name 
+</pre>
+
+
+* dump_dir - directory to look in to get the place json.gz files (defaults to "dump")
+* elasticsearch_host:port  - ES server and port (defaults to localhost:9200)
+* index_name - index name that you want to import into  (defaults to gaztest2)
+
+
+h2. History Generation
+
+*/etl/scripts/history_generate.sh*
+
+<pre>
+sh history_generate.sh dump_dir index_name 
+</pre>
+
+* dump_dir - directory to look in to get the place json.gz files (defaults to "dump")
+* index_name - index name that you want to import into  (defaults to gaztest2)
+
+This generates a number of other gzipped json files in the historydump directory
+
+h3. History Import
+
+*/etl/scripts/history_import.sh*
+
+<pre>
+sh history_import.sh history_dump_dir elasticsearch_host:port history_index_name 
+</pre>
+
+* history_dump_dir - directory to look in to get the history json.gz files created by history_generate script (defaults to "historydump")
+* elasticsearch_host:port  - ES server and port (defaults to localhost:9200)
+* history_index_name - history index name that you want to import into (defaults to "gaztest2-history")
+
+h3. Examples
+<pre>
+sh gazetteer_import.sh /home/tim/gazetteer-release-2012-admin  search.topomancy.com:9200 dev-gazetteer
+</pre>
+<pre>
+sh gazetteer_import.sh /home/tim/administrative_boundaries_es_dumps  search.topomancy.com:9200 dev-gazetteer
+</pre>
+<pre>
+sh history_import.sh historydump search.topomancy.com:9200 dev-gazetteer
+</pre>
