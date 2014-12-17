@@ -1,0 +1,174 @@
+h1. BatchImport
+
+documentation about the batch import process - how an admin user can upload a CSV and import records into the system
+
+For the more advanced dataset import parser route, see [[WritingParsers]] documentation. That enables things like specifying multiple languages for alternate names, addresses etc.
+
+h2. Data Format
+
+A text CSV file. Tab separated.
+
+First row of the CSV file should have field names
+
+Field names are in upper case
+
+Field names are as follows:
+<pre>
+ID
+URIS
+NAME
+FEATURE_CODE
+ALTERNATE
+START
+END
+START_RANGE
+END_RANGE
+WKT
+</pre>
+
+ALTERNATE and URIS allow multiple entries. Separate these using the pipe | character.
+
+Whilst some fields are optional, when updating, missing fields or empty values will clear the equivalent property of the place. 
+
+any additional fields or columns are safe to be in the CSV file but will be ignored when importing. Whilst some values for the columns are optional, the CSV file still needs the headers for them. 
+The exception to this are Address fields. These are: "NUMBER", "STREET", "CITY", "STATE", "POSTCODE". If these are in the csv file, and a record has data in there, then the place will get an "address" property. Note that the address property is not being actively used at time of writing. 
+
+h3. ID
+
+The 16 character ID of a place, if it has one, to update an existing place. *Optional*
+This must be left blank to add a new place (although see the note in URIs for potential update behaviour)
+
+
+h3. URIS
+
+A string describing the URIs of the place. *Required*.
+The *first URI has to be unique* - the ID of the place is based on this
+
+examples "http://osm.org/node/1234" "http://osm.org/node/1234|our_route123"
+
+*NOTE:* If the first URI belongs to an already existing place in the database, even if the row has no ID, then the batch loading process will update/overwrite that place with the details in the row.
+
+h3. NAME
+
+The name of the place. *Required*, does not have to be unique.  If a row does not have a name, that row will be skipped.
+
+h3. FEATURE_CODE
+
+The geonames feature code to use. *Required*
+
+example "BLDG"
+
+h3. ALTERNATE
+
+Alternate names. *Optional*. Separate mutliple names using the pipe character
+
+examples: "leeds"  "leeds|leodis"
+
+Alternate names will be assumed to be of language "en"
+
+h3. START
+
+Start date. Optional.
+
+In format YYYY-MM-DD
+
+example: "2012-05-20"
+
+h3. END
+
+End date. Optional.
+
+In format YYYY-MM-DD
+
+example: "2012-05-20"
+
+h3. START_RANGE
+
+Start range. optional
+
+integer - represents number of days
+
+example : "14"
+
+h3. END_RANGE
+
+End range. optional
+
+integer - represents number of days
+
+example : "14"
+
+h3. WKT
+
+Well Known Text geometry representation. *Required*
+
+example "POINT (30 10)"
+
+h2. Process
+
+h3. 1. Create and upload
+
+* Log in as a Django admin.
+* Add new batch import
+
+admin/gazetteer/batchimport/add/
+
+* Enter in a name for the import.
+* Assign the user for use in the metadata when importing the records.
+* Upload the CSV File.
+* Click Save
+
+
+h3. 2. Validations
+
+The CSV file will have some simple validations run on it. These are:
+
+* Check to see if the CSV has all the fields
+* checks to see if each row has a feature_code
+* checks to see if each row has a URI
+* checks to see if there are duplicate first URIS within that file
+
+
+h3. 3. Run import
+
+Once that has been saved and created, the record needs to be edited.
+
+* edit record
+* Check the "Start Import" checkbox
+* click save button
+
+The records will be imported.
+
+The batch import record will be updated with the number of records imported and the time when it was imported.
+
+h2. Considerations
+
+The following are not currently possible using this batch upload solution:
+
+* Alternate names in other languages
+* Custom administrative entries
+* Custom centroids
+* population
+* Area
+* Importance
+* Miscellaneous storage of additional fields (source)
+
+As such it is recommended that a custom parser is written. See [[WritingParsers]] for more information.
+
+Validations are currently basic and will not cover the entire spectrum. URIs are not checked for existence with the data in current database, for example.
+
+Finding the records you have just entered should be possible using the updated field query string param
+
+"* updated:[2013-01-01 TO 2013-12-01]"
+
+
+h3. Data Examples
+
+Here, there are two columns which are ignored( materials, layer_year) and two which are empty (start_range, end_range)
+Tab separated, so the formatting looks off!
+<pre>
+ID	URIS	NAME	FEATURE_CODE	ALTERNATE	START	END	START_RANGE	END_RANGE	materials	WKT	layer_year
+	buildings.114153	S. Eighth St.1	BLDG	pizza house	2012-01-10	2013-01-01	0	20	brick	POLYGON ((-73.966043813826 40.709680137063, -73.966081364752 40.709472752459, -73.966025038363 40.709466652902, -73.965990169646 40.709678103883, -73.966043813826 40.709680137063))	1886
+</pre>
+
+Within the code base see the CSV files in the data directory: data/batch_import1.csv
