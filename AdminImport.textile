@@ -1,0 +1,52 @@
+h1. AdminImport
+
+
+h1. Steps
+
+1. Parse and Import administrative boundaries.
+
+* Parse Natural Earth Admin 0
+* Parse Natural Earth Admin 1
+* Parse Tiger/Line States (Admin 1)
+* Parse Tiger/Line Counties (Admin 2)
+* (parse then into the gz json files)
+* Gazetteer history generate
+* Gazetteer import these 4 datasets
+* Gazetteer history import
+
+
+2. Conflate NE States with Tiger/Line
+So a search for Texas will not show the natural earth entry, but will show the tiger line entry
+
+* python admin_states_conflation.py
+* (Note US virgin islands, guam and northern marina wont be conflated)
+
+3. Import into PostGIS / Django from ElasticSearch with buffer for natural earth data
+
+* python admin_extract.py
+* (extract the boundaries and puts them into django postgis model, and buffers natural earth data)
+the conflated records wont be put into django / database
+
+4. Assign admin to places json dumps
+
+For each standard place do a point in polygon query to assign the administrative record to the place
+This will take a while. On laptop, takes 2 1/2 mins for 5000 geonames records.
+
+* admin_place_assign.py
+* python python admin_place_assign.py ../etl/parser/geonames/gazetteer.00200.json.gz ../etl/parser/newgeoname
+* adds the admin document to the place
+
+batch mode:
+in etl/scripts:
+
+*sh admin_assign.sh ../directory/to/existing/gz/files new_directory*
+
+
+5. Generate history from these new records
+
+6. Import records
+
+7. Import history
+
+
+
