@@ -1,0 +1,70 @@
+h1. Import and Export  - ElasticSearch and Postgres
+
+Notes on exporting and importing directly from elasticsearch using the pgdump and the Knapsack ElasticSearch plugin
+
+You can export (and reimport) an entire index at once. 
+
+Please note the following from the knapsack readme:
+
+> Knapsack is very simple and works without locking or index snapshots. 
+> So it is up to you to organize the safe export and import. If the index 
+> changes while Knapsack is exporting, you may lose data in the export. 
+> Do not run Knapsack in parallel on the same export.
+
+
+h2. Install Knapsack on the export server
+
+https://github.com/jprante/elasticsearch-knapsack
+
+h2. export the index (not just the type)
+
+Use the target for export - specify the tar.gz 
+
+<pre>
+target=/big/space/gazetteer-index.tar.gz
+</pre>
+
+make sure the filename is the same name as the index
+
+<pre>
+curl -XPOST localhost:9200/dev-gazetteer/_export?target=/var/lib/elasticsearch/dev-gazetteer.tar.gz
+curl -XPOST localhost:9200/dev-gazetteer-history/_export?target=/var/lib/elasticsearch/dev-gazetter-history.tar.gz
+</pre>
+
+The response for these will be a bit of json:
+<pre>
+{"ok":true}
+</pre>
+
+However, the export will take a few minutes (main LC index took ~10 minutes on Topomancy server) and so you should tail the elasticsearch logs to see any output:
+
+<pre>
+tail -f /var/log/elasticsearch/topomancy.log
+</pre>
+
+<pre>
+[2013-06-29 19:09:49,757][INFO ][rest.action              ] [Saint Sebastian] starting export to /var/lib/elasticsearch/dev-gazetteer.tar.gz
+[2013-06-29 19:19:10,560][INFO ][rest.action              ] [Saint Sebastian] export to /var/lib/elasticsearch/dev-gazetteer.tar.gz completed
+</pre>
+
+
+h2. export admin boundaries
+
+<pre>
+pg_dump -t 'gazetteer_adminboundary'  gazfromdb > admin_boundary.sql
+</pre>
+
+h2. import indexes
+
+<pre>
+curl -XPOST localhost:9200/new-gazetteer/_import?target=/var/lib/elasticsearch/dev-gazetteer
+curl -XPOST localhost:9200/new-gazetteer-history/_import?target=/var/lib/elasticsearch/dev-gazetteer-history
+</pre>
+
+use target, but leave out the tar.gz
+
+h2. import admin boundaries
+
+<pre>
+psql -d gaztodb  -f admin_boundary.sql
+</pre>
