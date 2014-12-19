@@ -1,0 +1,71 @@
+h1. Source And Origin
+
+describing how to add a new origin / source to the django interface or source fixtures file and what that means.
+
+h2. Source / Origin
+
+Enables the application to display and search for places based on their first URI - the origin of the data.
+When adding data from a source, the first URI should both be unique to the place, but also unique to the dataset.
+Internally, these are used and translated into a query string.
+
+h2. Properties
+
+h3. Name
+Display name - used in the UI
+
+h3. Description
+
+not displayed - this is for management of the data within the django interface
+
+h3. Example
+
+Not displayed - for use when crafting the code field
+
+h3. Code
+
+The code to be used in the ElasticSearch query. This can accept wildcards, and should be unique. The code is used in the equivalent query : feature_code:{code}  e.g. a query string could be:"battlefield feature_code:hmdb"
+
+h2. Fixtures
+
+Initial fixtures for NYPL and LoC projects are in the fixtures folder. In JSON format.
+A developer can edit this file and import them.
+
+Once initially imported an admin user should use the django interface to maintain and edit these
+
+h3. Loading Fixtures
+
+<pre>
+python manage.py loaddata origins_nypl.json
+</pre>
+
+h2. Examples
+
+h3.  HMDB (small, simple)
+
+<pre>
+"name": "HMDB",
+"description": "Historical Marker Database",
+"example": "http://www.hmdb.org/marker.asp?marker=37624#32902",
+"code": "hmdb"
+</pre>
+
+
+h3. Perris Layer (longer, with slashes)
+
+<pre>
+"name": "Perris Map New York, 1854",
+"description": "Maps of the city of New York / surveyed under directions of insurance companies of said city. ",
+"example": "http://maps.nypl.org/warper/layers/861.buildings.76989",
+"code": "maps.nypl.org/warper/layers/861"
+</pre>
+
+
+
+h3. New York Block (with Wildcard)
+
+<pre>
+"name": "NYC Tax Lots",
+"description": "NYC Tax Lots",
+"example": "https://data.cityofnewyork.us/Property/Department-of-Finance-Digital-Tax-Map/smk3-tmxj#lot/3041110053",
+"code": "cityofnewyork*lot"
+</pre>
