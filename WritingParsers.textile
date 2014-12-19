@@ -1,0 +1,93 @@
+h1. Writing Parsers
+
+Describing a parser, the import format and structure and the helper libraries
+
+h2. What is a parser?
+
+A parser reads in a dataset and parses it into a format suitable for importing into the elasticsearch database using the import scripts. It is different from the batch import feature in that it allows for parsers to have their own logic when reading the datasets, allows addresses, advanced alternate names and more detail to be stored. 
+
+h3. Examples of parsers
+
+Look in the code base in the etl/parsers directory. There are parsers for a wide range of datasets, from shapefiles to csv files and more. For more specific examples, look at the OSM parser, Geonames parser and LC Auth parsers.
+
+h2. The JSON dump format.
+
+The result of a parser is a JSON file similar to the following:
+
+<pre>
+{"index": {"_id": "41dab90514cfc28e"}}
+{"relationships": [], "admin": [], "updated": "2006-01-15T01:00:00+01:00", "name": "Vonasek Dam",
+ "geometry": {"type": "Point", "coordinates": [-98.20869, 42.67167]}, 
+"is_primary": true, "uris": ["geonames.org/5081200"], "feature_code": "DAM", 
+"centroid": [-98.20869, 42.67167], "timeframe": {}}
+</pre>
+
+Where the first line has the UUID for the place (based on the first uris value, which must be unique), and the second line has the properties for the place.
+
+h2. The place JSON mapping
+
+The mapping for the place is similar to what follows. 
+<pre>
+"name":"a name",
+"centroid":[-98.20869, 42.67167],
+"feature_code": "HSTS",
+"geometry":{"type": "Point", "coordinates": [-98.20869, 42.67167]},
+"is_primary": True,
+"source": {},
+"alternate": [],
+"updated": "2006-01-15T01:00:00+01:00",
+"uris":["geonames.org/5081200],
+"relationships": [],
+"timeframe":{},
+"admin":[],
+"address": {}
+</pre>
+
+You will see that there are some empty values. These are:
+
+* source
+** An optional javascript hash where you can store other information in there, for example, other fields in the dataset which are not parsed out.
+
+* alternate
+** optional alternate names array
+** Example
+<pre>"alternate": [{"type": "link", "lang":"en", "name": "http://en.wikipedia.org/wiki/Mount_Chocorua"}, {"lang":"fr", "Mt Chocoura"}] </pre>
+
+* relationships
+** Keep this as an empty Array
+
+* timeframe
+** Optional timeframe hash where start and end are in YYY-MM-DD and start_range and end_range are in number of days
+** Example
+<pre>"timeframe": {"end_range": 12,"start": "1800-01-01","end": "1900-01-01","start_range": 0 }</pre>
+
+* Admin
+** Is almost always kept as an empty array. 
+** Exception: You could give the place an administrative boundary which does not exist in the gazetteer - in which case leave the id value blank.
+** Example : <pre>[{"name" : "unknown boundary", "feature_code" : "ADM4" , "alternate_names": []}]</pre>
+
+* Address
+** Optional hash with the following structure
+<pre>
+number:string
+street:string
+city:string
+postcode:string
+</pre>
+** Example:
+<pre>
+{"city": "New York City", "number": "", "state": "NY", "street": "East 42nd Street"}
+</pre>
+
+
+h2. The core library.
+
+The parsers use the core library module to help parse the datasets. These gz the json files, calculate the ids and help open tab formatted CSV files. 
+
+Found in /etl/parsers/core.py
+
+h2. Considerations when writing
+
+* Make sure that the URI is unique to the dataset, and each place has a unique URI itself.
+* UTF-8 Encoded please
+
