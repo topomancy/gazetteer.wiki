@@ -1,6 +1,6 @@
 h1. Digital Gazetteer and Chronology of Places.
 
-The Library of Congress and the New York Public Library have been developing an open source gazetteer platform to power geographic search across their bibliographic collections. This gazetteer and concordance pulls together various sources of contemporary and historical geographic information - and makes them available for easy management by staff and volunteers alike. It provides an example of geographic text search at scale and conflation of many different geographic data sources. 
+The Library of Congress and the New York Public Library with Topommancy has developed an open source gazetteer platform to power geographic search across their bibliographic collections. This gazetteer and concordance pulls together various sources of contemporary and historical geographic information - and makes them available for easy management by staff and volunteers alike. It provides an example of geographic text search at scale and conflation of many different geographic data sources. 
 
 
 See Schuyler Erle's talk in June 2013 at State of the Map US for a technical overview of the project "http://vimeopro.com/openstreetmapus/state-of-the-map-us-2013/video/68099833":http://vimeopro.com/openstreetmapus/state-of-the-map-us-2013/video/68099833
