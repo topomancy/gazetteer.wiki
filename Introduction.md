@@ -40,11 +40,11 @@ A gazetteer is a geographic dictionary sometimes found as an index to an atlas. 
 * API search of historical tile layers
 * Server side dynamic simplification option for complex polygon results
 
-[[images/2_screen.png|frame|alt=Gazetteer Text Search]]
+[[images/2_screen.png|frame|alt=Fig 2. Gazetteer Text Search]]
 
-[[images/3_screen.png|frame|alt=Temporal Search]]
+[[images/3_screen.png|frame|alt=Fig 3. Temporal Search]]
 
-[[images/4_geograph.png|frame|alt=geographic search]]
+[[images/4_geograph.png|frame|alt=Fig 4. geographic search]]
 
 ### PLACE
 
@@ -56,11 +56,11 @@ A gazetteer is a geographic dictionary sometimes found as an index to an atlas. 
 * Creation of composite places from union of existing places.
 * Full revision history of changes, rollback and rollforward.
 
-[[images/5_altnames.png|frame|alt=Alternate Names]]
+[[images/5_altnames.png|frame|alt=Fig 5. Alternate Names]]
 
-[[images/6_screen.png|frame|alt=Similar Names]]
+[[images/6_screen.png|frame|alt=Fig 6. Similar Names]]
 
-[[images/7_screen.png|frame|alt=Vector Editing]]
+[[images/7_screen.png|frame|alt=Fig 7. Vector Editing]]
 
 ### RELATIONS between places
 
@@ -83,9 +83,9 @@ We will delve into these relationship concepts later
 * Edit layers (tile layers optionally shown for some features)
 * Add / Edit data origin definitions
 
-[[images/8_screen.png|frame|alt=feature code edition]]
+[[images/8_screen.png|frame|alt=Fig 8. feature code edition]]
 
-[[images/9_screen.png|frame|alt=Django origin edition]]
+[[images/9_screen.png|frame|alt=Fig 9. Django origin edition]]
 
 ## Background, Requirements and Challenges
 
@@ -106,7 +106,7 @@ What's the geometry of a place? Is it a point, is it a polygon, and at what scal
 
 So we think the project has tried to address these challenges. For names, the system can accept multiple additional alternate names, and conflation enables the fixing of multiple records together so that the results shows the correct authoritative results. The Digital Gazetteer allows places to have any type of geometry (e.g. point, line, polygon) where all the database needs is a centroid to make search work. For temporal support, places have datestamp for start and end dates but crucially there is in addition fuzzy start and ends specified in days. This enables a place, for example to have a fuzzy start date (sometime in the year 1911) and a clear end date (23 May, 1945). For "The US South" example - composite places were created. The system generates the union of the composite places and makes a new one. The component places still exist  - they just have a relationship with their siblings and with their new parent composite place. This brings us to how the Digital Gazetteer handles relations between places.
 
-[[images/10_composite.png]]
+[[images/10_composite.png|frame|alt=Fig 10. Composite Place]]
 
 ### Relationships
 
@@ -161,10 +161,10 @@ Some other issues which I haven't got space to go into here include: synchronisi
 
 I mentioned at the beginning of the post that the New York Public Library (NYPL) was also involved with the development of the Gazetteer. That project was called The Chronology of Place, and as the name suggests is more temporal in nature. But it's also more focused geographically. Whereas the LoC are interested in the US and the World as a whole, the NYPL's main focus is the City of New York. They wanted to deep dive into each building of the city, exploring the history and geography of buildings, streets and neighbourhoods.
 
-[[images/11_nypl.png]]
+[[images/11_nypl.png|frame|alt=Fig 11. NYPL Chronology of Place]]
 
 Thus the level of detail was more fine grained, and is reflected in some custom default cartography in the web application client. A nondescript building in a street in a city for example are not usually considered a "place" worthy of a global gazetteer but for the NYPL each building was significant. Also, the NYPL has extensive access to historical maps via the NYPL Map Warper which Topomancy developed for them, and  around a hundred thousand digitized vector buildings from these historical map atlases. This data, along with data from the city were able to be added to the system to augment the results. Additional data sources include the Census's Historical Township boundary datasets, NYC Landmarks Preservation Commission Landmarks and NYC Building Footprints.
 
 There were two additional features added to the application for the NYPL's Chronology of Place. The first was expanding the data model to include street addresses, so that a building with no name can be used, and the second was to display raster tile layers (often from historical maps) for specific features. Thus,the building features which were digitized from the historical maps were able to be viewed alongside the source raster map that they came from. 
 
-[[images/12_screen.png]]
+[[images/12_screen.png|frame|alt=Fig 12. Historical layers shown]]
