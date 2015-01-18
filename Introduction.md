@@ -41,26 +41,26 @@ A gazetteer is a geographic dictionary sometimes found as an index to an atlas. 
 * Server side dynamic simplification option for complex polygon results
 
 [[images/2_screen.png|frame|alt=Gazetteer Text Search]]
+
 [[images/3_screen.png|frame|alt=Temporal Search]]
+
 [[images/4_geograph.png|frame|alt=geographic search]]
 
 ### PLACE
 
 * Place has alternate names and administrative boundaries
-
-[[images/5_altnames.png]]
-
 * Similar Features search (similar names, distance, type etc)
-
-[[images/6_screen.png]]
-
 * Temporal data type with fuzzy upper and lower bounds.
 * Display of any associated source raster tile layer (e.g. historical map)
 * Full vector editing interface for edit / creation.
-[[images/7_screen.png]]
- 
 * Creation of composite places from union of existing places.
 * Full revision history of changes, rollback and rollforward.
+
+[[images/5_altnames.png|frame|alt=Alternate Names]]
+
+[[images/6_screen.png|frame|alt=Similar Names]]
+
+[[images/7_screen.png|frame|alt=Vector Editing]]
 
 ### RELATIONS between places
 
@@ -75,21 +75,17 @@ We will delve into these relationship concepts later
 
 ### SITE ADMIN
 
-GeoDjango administrative pages
-Administrative Boundary operations
+* GeoDjango administrative pages
+* Administrative Boundary operations
+* Batch CSV Import of places for create / Update
+* Edit feature code definitions
+* Edit groups and users and roles etc
+* Edit layers (tile layers optionally shown for some features)
+* Add / Edit data origin definitions
 
-Batch CSV Import of places for create / Update
-Edit feature code definitions
-[8. screenshot of feature code edit] 
-http://loc.gazetteer.us/admin/gazetteer/featurecode/1337/
+[[images/8_screen.png|frame|alt=feature code edition]]
 
-Edit groups and users and roles etc
-Edit layers (tile layers optionally shown for some features)
-Add / Edit data origin definitions
-
-[[images/8_screen.png]]
-
-[[images/9_screen.png]]
+[[images/9_screen.png|frame|alt=Django origin edition]]
 
 ## Background, Requirements and Challenges
 
