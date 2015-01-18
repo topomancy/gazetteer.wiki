@@ -2,10 +2,9 @@
 
 ## Introduction, Overview, Features
 
-
 A gazetteer is a geographic dictionary sometimes found as an index to an atlas. It's a geographic search engine for named places in the world.  This application is a temporal gazetteer with data source remediation, relations between places and with revisions which works with many different data sources. It's fast, written in Python and uses ElasticSearch as a database. The application was primarily written as a Digital Gazetteer for the Library of Congress's search and bibliographic geographic remediation needs and was also developed for the New York Public Library's Chronology of Place project. It is currently being used in production by the Library of Congress to augment their search services. The software is MIT licensed.
 
-[[images/1_screen.png]]
+[[images/1_screen.png|frame|alt=Library of Congress Gazetteer]]
 
 ## Architecture
 
@@ -31,21 +30,19 @@ A gazetteer is a geographic dictionary sometimes found as an index to an atlas. 
 
 ### SEARCH
 
-[[images/2_screen.png]]
 * Text search (with wildcard, AND and OR support - Lucene query syntax)
 * Temporal search
-
-[[images/3_screen.png]]
 * Search according to data source and data type
 * Search within a geographic bounding box
-
-[[images/4_geograph.png]]
 * Search within the geography of another Place.
 * GeoJSON and CSV results
 * Search can consider alternate names and administrative boundaries, and address details.
 * API search of historical tile layers
 * Server side dynamic simplification option for complex polygon results
 
+[[images/2_screen.png|frame|alt=Gazetteer Text Search]]
+[[images/3_screen.png|frame|alt=Temporal Search]]
+[[images/4_geograph.png|frame|alt=geographic search]]
 
 ### PLACE
 
@@ -89,6 +86,8 @@ http://loc.gazetteer.us/admin/gazetteer/featurecode/1337/
 Edit groups and users and roles etc
 Edit layers (tile layers optionally shown for some features)
 Add / Edit data origin definitions
+
+[[images/8_screen.png]]
 
 [[images/9_screen.png]]
 
