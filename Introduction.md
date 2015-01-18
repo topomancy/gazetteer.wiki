@@ -172,4 +172,4 @@ Thus the level of detail was more fine grained, and is reflected in some custom 
 
 There were two additional features added to the application for the NYPL's Chronology of Place. The first was expanding the data model to include street addresses, so that a building with no name can be used, and the second was to display raster tile layers (often from historical maps) for specific features. Thus,the building features which were digitized from the historical maps were able to be viewed alongside the source raster map that they came from. 
 
-[[images/12.png]]
+[[images/12_screen.png]]
