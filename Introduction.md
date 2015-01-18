@@ -4,7 +4,7 @@
 
 A gazetteer is a geographic dictionary sometimes found as an index to an atlas. It's a geographic search engine for named places in the world.  This application is a temporal gazetteer with data source remediation, relations between places and with revisions which works with many different data sources. It's fast, written in Python and uses ElasticSearch as a database. The application was primarily written as a Digital Gazetteer for the Library of Congress's search and bibliographic geographic remediation needs and was also developed for the New York Public Library's Chronology of Place project. It is currently being used in production by the Library of Congress to augment their search services. The software is MIT licensed.
 
-[[images/1_screen.png|frame|alt=Library of Congress Gazetteer]]
+[[images/1_screen.png|frame|alt=Fig 1. Library of Congress Gazetteer]]
 
 ## Architecture
 
