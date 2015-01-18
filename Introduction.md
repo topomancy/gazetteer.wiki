@@ -94,8 +94,6 @@ Add / Edit data origin definitions
 
 ## Background, Requirements and Challenges
 
-## Background & Requirements
-
 ### Library of Congress and Bibliographic Remediation
 
 The Library has lots of bibliographic metadata, lots of geographic information, much of it historical, almost all of it is unstructured.
