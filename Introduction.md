@@ -5,7 +5,7 @@
 
 A gazetteer is a geographic dictionary sometimes found as an index to an atlas. It's a geographic search engine for named places in the world.  This application is a temporal gazetteer with data source remediation, relations between places and with revisions which works with many different data sources. It's fast, written in Python and uses ElasticSearch as a database. The application was primarily written as a Digital Gazetteer for the Library of Congress's search and bibliographic geographic remediation needs and was also developed for the New York Public Library's Chronology of Place project. It is currently being used in production by the Library of Congress to augment their search services. The software is MIT licensed.
 
-[[images/1.png]]
+[[images/1_screen.png]]
 
 ## Architecture
 
@@ -31,11 +31,11 @@ A gazetteer is a geographic dictionary sometimes found as an index to an atlas. 
 
 ### SEARCH
 
-[[images/2.png]]
+[[images/2_screen.png]]
 * Text search (with wildcard, AND and OR support - Lucene query syntax)
 * Temporal search
 
-[[images/3.png]]
+[[images/3_screen.png]]
 * Search according to data source and data type
 * Search within a geographic bounding box
 
@@ -55,12 +55,12 @@ A gazetteer is a geographic dictionary sometimes found as an index to an atlas. 
 
 * Similar Features search (similar names, distance, type etc)
 
-[[images/6.png]]
+[[images/6_screen.png]]
 
 * Temporal data type with fuzzy upper and lower bounds.
 * Display of any associated source raster tile layer (e.g. historical map)
 * Full vector editing interface for edit / creation.
-[[images/7.png]]
+[[images/7_screen.png]]
  
 * Creation of composite places from union of existing places.
 * Full revision history of changes, rollback and rollforward.
@@ -90,7 +90,7 @@ Edit groups and users and roles etc
 Edit layers (tile layers optionally shown for some features)
 Add / Edit data origin definitions
 
-[9. Screenshot of django interface with data origins]
+[[images/9_screen.png]]
 
 ## Background, Requirements and Challenges
 
@@ -113,7 +113,7 @@ What's the geometry of a place? Is it a point, is it a polygon, and at what scal
 
 So we think the project has tried to address these challenges. For names, the system can accept multiple additional alternate names, and conflation enables the fixing of multiple records together so that the results shows the correct authoritative results. The Digital Gazetteer allows places to have any type of geometry (e.g. point, line, polygon) where all the database needs is a centroid to make search work. For temporal support, places have datestamp for start and end dates but crucially there is in addition fuzzy start and ends specified in days. This enables a place, for example to have a fuzzy start date (sometime in the year 1911) and a clear end date (23 May, 1945). For "The US South" example - composite places were created. The system generates the union of the composite places and makes a new one. The component places still exist  - they just have a relationship with their siblings and with their new parent composite place. This brings us to how the Digital Gazetteer handles relations between places.
 
-[10. Screenshot of composite place]
+[[images/10.png]]
 
 Relationships
 
@@ -139,8 +139,6 @@ Subsumes is mainly a temporal relation. Where a place A becomes incorporated int
 
 #### Comprises
 Comprises is primarily a spatial or name relation. Place A comprises place B along with place C,D and E. This relation creates composite places, which inherit the geometries of the component places. For example, "The US South" can be considered a composite place. This place is comprised of Virginia, Alabama etc. Virginia in this case comprises "the US South", and the composite place "The US South" has the union of the geometry of all the places it is comprised by.
-
-[[images/10.png]]
 
 
 ## Data Sources
